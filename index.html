@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mercado - Produtos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🛒 Cadastro de Produtos</h1>
+
+    <div class="form">
+        <input id="nome" placeholder="Nome do produto">
+        <input id="preco" type="number" placeholder="Preço">
+        <input id="estoque" type="number" placeholder="Estoque">
+        <button onclick="adicionar()">Adicionar</button>
+    </div>
+
+    <h2>📦 Lista de Produtos</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabelaProdutos"></tbody>
+    </table>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
