@@ -21,6 +21,22 @@ db.exec(`
     loja_id   INTEGER,
     criado_em TEXT    DEFAULT (datetime('now','localtime'))
   );
+  CREATE TABLE IF NOT EXISTS pedidos (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    total       REAL    NOT NULL,
+    pagamento   TEXT    NOT NULL,
+    status      TEXT    NOT NULL DEFAULT 'pago',
+    criado_em   TEXT    DEFAULT (datetime('now','localtime'))
+  );
+  CREATE TABLE IF NOT EXISTS pedido_itens (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    pedido_id   INTEGER NOT NULL,
+    produto_id  INTEGER NOT NULL,
+    nome_prod   TEXT    NOT NULL,
+    preco_unit  REAL    NOT NULL,
+    quantidade  INTEGER NOT NULL,
+    FOREIGN KEY (pedido_id) REFERENCES pedidos(id)
+  );
 `);
 
 module.exports = db;
